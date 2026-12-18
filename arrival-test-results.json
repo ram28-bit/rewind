@@ -1,0 +1,14 @@
+{
+  "scenario": "2000 simultaneous new anonymous arrivals, distinct server sessions, event browsing, health checks, Retry-After respected",
+  "users": 2000,
+  "completed": 2000,
+  "uniqueSessions": 2000,
+  "apiInstances": 1,
+  "seconds": 6.389,
+  "p95HttpMs": 502.301666,
+  "httpStatuses": {
+    "200": 6000,
+    "503": 2403
+  },
+  "failures": []
+}

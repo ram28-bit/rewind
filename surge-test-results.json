@@ -1,0 +1,22 @@
+{
+  "scenario": "Distinct authenticated users, simultaneous start, FIFO queue, unique seats, demo confirmation, two API instances",
+  "users": 2000,
+  "apiInstances": 2,
+  "admissionCapacity": 40,
+  "completed": 2000,
+  "confirmedInDatabase": 2000,
+  "ownedSeats": 2000,
+  "duplicateActiveAllocations": 0,
+  "peakAdmitted": 40,
+  "peakWaiting": 1859,
+  "seconds": 105.991,
+  "p95HttpMs": 382.850708,
+  "retries": 3166,
+  "httpStatuses": {
+    "200": 12299,
+    "428": 1,
+    "503": 3166
+  },
+  "failures": [],
+  "sessions": "Pre-authenticated isolated fixtures; login/password hashing is not part of this workload"
+}

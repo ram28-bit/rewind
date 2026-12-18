@@ -1,0 +1,11 @@
+BookingIntegrationTest: 11 passed, 0 failures, 0 errors
+SurgeIntegrationTest: 10 passed, 0 failures, 0 errors
+SurgeLoadIT: 3 passed, 0 failures, 0 errors
+ArrivalLoadIT: 1 passed, 0 failures, 0 errors
+AuthenticationLoadIT: 1 passed, 0 failures, 0 errors
+Playwright: 7 passed.
+TypeScript and Vite production build: passed.
+Compose base and two-instance overlay: configuration validated; runtime not tested.
+PublicDeploymentTest: 3 passed, 0 failures, 0 errors
+Render Blueprint: official JSON schema validated.
+Bundled frontend/API JAR: root page and health verified locally.

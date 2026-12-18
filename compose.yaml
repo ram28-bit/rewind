@@ -1,0 +1,67 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: rewind
+      POSTGRES_USER: rewind
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-rewind-local-only}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rewind -d rewind"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/rewind
+      DATABASE_USER: rewind
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-rewind-local-only}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-local-admin-change-me}
+      DEMO_MODE: ${DEMO_MODE:-true}
+      DEMO_LOGIN_ENABLED: ${DEMO_LOGIN_ENABLED:-true}
+      SERVER_ADDRESS: 0.0.0.0
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      ADMISSION_SLOTS: ${ADMISSION_SLOTS:-40}
+      ADMISSION_LEASE_SECONDS: ${ADMISSION_LEASE_SECONDS:-90}
+      ADMISSION_MAX_SECONDS: ${ADMISSION_MAX_SECONDS:-600}
+      WAITING_LEASE_SECONDS: ${WAITING_LEASE_SECONDS:-120}
+      MAX_QUEUE_SIZE: ${MAX_QUEUE_SIZE:-10000}
+      MAX_INFLIGHT: ${MAX_INFLIGHT:-128}
+      MAX_BOOKING_INFLIGHT: ${MAX_BOOKING_INFLIGHT:-16}
+      MAX_AUTH_INFLIGHT: ${MAX_AUTH_INFLIGHT:-8}
+      BOOKING_PER_MINUTE: ${BOOKING_PER_MINUTE:-12}
+      QUEUE_PER_MINUTE: ${QUEUE_PER_MINUTE:-30}
+      READ_PER_MINUTE: ${READ_PER_MINUTE:-180}
+      PUBLIC_PER_MINUTE: ${PUBLIC_PER_MINUTE:-12000}
+      AUTH_IP_PER_MINUTE: ${AUTH_IP_PER_MINUTE:-300}
+      AUTH_ACCOUNT_PER_MINUTE: ${AUTH_ACCOUNT_PER_MINUTE:-8}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "curl",
+          "--fail",
+          "--silent",
+          "http://127.0.0.1:8080/api/health",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+  web:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:8088:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  postgres-data:

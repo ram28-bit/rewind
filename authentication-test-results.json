@@ -1,0 +1,16 @@
+{
+  "scenario": "2000 existing accounts sign in simultaneously with real BCrypt verification, distinct simulated trusted-proxy client IPs, and Retry-After backoff",
+  "users": 2000,
+  "completed": 2000,
+  "uniqueAuthenticatedSessions": 2000,
+  "apiInstances": 1,
+  "authConcurrencyLimit": 8,
+  "seconds": 34.613,
+  "p95HttpMs": 531.171583,
+  "httpStatuses": {
+    "200": 4000,
+    "503": 12888
+  },
+  "failures": [],
+  "fixtures": "Existing account records share a test BCrypt hash; actual password comparisons run through HTTP. Initial registration/hash generation is excluded. Client IPs use benchmark-range X-Forwarded-For on trusted loopback."
+}

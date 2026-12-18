@@ -1,0 +1,49 @@
+services:
+  - type: web
+    name: rewind-tickets
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: SERVER_ADDRESS
+        value: 0.0.0.0
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DEMO_MODE
+        value: "true"
+      - key: DEMO_LOGIN_ENABLED
+        value: "false"
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: DATABASE_HOST
+        fromDatabase:
+          name: rewind-tickets-db
+          property: host
+      - key: DATABASE_PORT
+        fromDatabase:
+          name: rewind-tickets-db
+          property: port
+      - key: DATABASE_NAME
+        fromDatabase:
+          name: rewind-tickets-db
+          property: database
+      - key: DATABASE_USER
+        fromDatabase:
+          name: rewind-tickets-db
+          property: user
+      - key: DATABASE_PASSWORD
+        fromDatabase:
+          name: rewind-tickets-db
+          property: password
+
+databases:
+  - name: rewind-tickets-db
+    plan: free
+    region: frankfurt
+    databaseName: rewind
+    user: rewind
+    postgresMajorVersion: "17"
+    ipAllowList: []

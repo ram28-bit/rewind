@@ -1,0 +1,12 @@
+{
+  "requests": 1000,
+  "concurrency": 100,
+  "seconds": 0.485,
+  "responses": {
+    "409": 999,
+    "200": 1
+  },
+  "p95_ms": 114.98,
+  "single_winner": true,
+  "only_expected_responses": true
+}

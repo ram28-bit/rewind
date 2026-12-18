@@ -1,0 +1,14 @@
+{
+  "name": "rewind-local-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db": "node scripts/database.mjs",
+    "format": "prettier --plugin prettier-plugin-java --write 'backend/src/**/*.java' 'frontend/src/**/*.{ts,tsx,css}' 'frontend/tests/*.ts' 'frontend/*.ts' 'scripts/*.mjs' '*.md' '*.json' '*.yaml' 'frontend/*.json'"
+  },
+  "devDependencies": {
+    "embedded-postgres": "17.12.0-beta.19",
+    "prettier": "^3.10.3",
+    "prettier-plugin-java": "^2.12.0"
+  }
+}

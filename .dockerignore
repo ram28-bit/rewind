@@ -1,0 +1,13 @@
+**/node_modules
+**/target
+**/dist
+**/test-results
+**/playwright-report
+**/__pycache__
+.local
+.git
+.env
+work
+preview-*.png
+*-test-results.json
+*.zip
